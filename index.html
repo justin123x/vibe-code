@@ -345,3 +345,57 @@
   .gallery-item { height: 220px; }
   .gallery-item.tall { height: auto; min-height: 456px; }
 
+ .gallery-item:hover .overlay { opacity: 1; }
+  .overlay-text { color: #fff; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem; }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item.wide { grid-column: span 2; }
+  .gallery-item { height: 220px; }
+  .gallery-item.tall { height: auto; min-height: 456px; }
+
+  /* ===== WHY US ===== */
+  .why-bg { background: var(--white); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+  .why-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    border: 1.5px solid transparent;
+    transition: all .3s;
+    cursor: default;
+  }
+  .why-item:hover {
+    background: var(--green-pale);
+    border-color: var(--green-light);
+    transform: translateX(4px);
+  }
+  .why-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: var(--green-pale); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .why-item:hover .why-icon { background: var(--green-light); }
+  .why-text h4 { font-weight: 700; margin-bottom: 4px; color: var(--dark); }
+  .why-text p { font-size: .9rem; color: var(--text-muted); line-height: 1.6; }
+  .why-visual {
+    border-radius: var(--radius);
+    overflow: hidden; position: relative;
+  }
+  .why-visual img { width: 100%; border-radius: var(--radius); }
+  .why-badge {
+    position: absolute; bottom: -12px; right: -12px;
+    background: var(--accent); color: var(--dark);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    box-shadow: var(--shadow-lg);
+  }
+  .why-badge .big { font-size: 2rem; display: block; }
+  .why-badge .small { font-size: .8rem; opacity: .7; }
+
