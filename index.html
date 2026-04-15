@@ -570,3 +570,54 @@
   .reveal-delay-3 { transition-delay: .3s; }
   .reveal-delay-4 { transition-delay: .4s; }
 
+ /* ===== FLOATING CTA ===== */
+  .float-cta {
+    position: fixed; bottom: 24px; right: 24px; z-index: 900;
+    background: var(--green); color: #fff;
+    border: none; border-radius: 50px;
+    padding: 14px 24px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: .9rem;
+    cursor: pointer; box-shadow: 0 8px 32px rgba(26,122,74,.4);
+    transition: all .3s;
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none;
+    animation: slideUp .5s 1.5s ease both;
+  }
+  .float-cta:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(26,122,74,.5); }
+  @keyframes slideUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ===== BEFORE/AFTER SLIDER ===== */
+  .before-after {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    height: 340px; cursor: col-resize; user-select: none;
+  }
+  .ba-after, .ba-before {
+    position: absolute; inset: 0;
+  }
+  .ba-after { background: linear-gradient(135deg,#e8f7ef,#a8f0c8); display: flex; align-items: center; justify-content: center; }
+  .ba-before { background: linear-gradient(135deg,#f0e8d8,#d4c0a0); display: flex; align-items: center; justify-content: center; clip-path: inset(0 50% 0 0); transition: clip-path .0s; }
+  .ba-handle {
+    position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;
+    background: #fff; z-index: 10; cursor: col-resize;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ba-handle::after {
+    content: '↔';
+    position: absolute;
+    width: 36px; height: 36px;
+    background: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem; color: var(--green);
+    box-shadow: var(--shadow);
+  }
+  .ba-label {
+    position: absolute; bottom: 16px;
+    background: rgba(0,0,0,.5); color: #fff;
+    font-size: .8rem; font-weight: 600;
+    padding: 4px 12px; border-radius: 50px;
+  }
+  .ba-label.left { left: 16px; }
+  .ba-label.right { right: 16px; }
+  .ba-content { text-align: center; padding: 2rem; }
+  .ba-content .emoji { font-size: 4rem; display: block; margin-bottom: 1rem; }
+  .ba-content h4 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; }
