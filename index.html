@@ -1062,5 +1062,238 @@
   </div>
 </section>
 
+<!-- PRICING -->
+<section style="background:var(--bg);" id="pricing">
+  <div class="section-header center reveal">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Transparent Rates. No Surprises.</h2>
+    <p class="section-sub">All prices are all-in. No hidden fees, no add-ons you didn't ask for.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <div class="price-name">Basic Clean</div>
+      <div class="price-amount">₱799<span> / visit</span></div>
+      <div class="price-desc">Perfect for regular upkeep of apartments and small spaces.</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span>Up to 2-bedroom unit</li>
+        <li><span class="check">✓</span>Vacuuming & mopping</li>
+        <li><span class="check">✓</span>Surface wipe-down</li>
+        <li><span class="check">✓</span>Bathroom sanitization</li>
+        <li><span class="check">✓</span>Trash removal</li>
+      </ul>
+      <button class="btn-green-outline" onclick="scrollToBook()">Get Started</button>
+    </div>
+    <div class="price-card popular reveal reveal-delay-1">
+      <div class="popular-badge">🌟 Most Popular</div>
+      <div class="price-name">Deep Clean</div>
+      <div class="price-amount">₱1,499<span> / session</span></div>
+      <div class="price-desc">Full top-to-bottom for homes and offices needing a thorough reset.</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span>Up to 4-bedroom home</li>
+        <li><span class="check">✓</span>All Basic Clean services</li>
+        <li><span class="check">✓</span>Inside appliance cleaning</li>
+        <li><span class="check">✓</span>Cabinet & closet wipe</li>
+        <li><span class="check">✓</span>Window sills & blinds</li>
+        <li><span class="check">✓</span>Priority scheduling</li>
+      </ul>
+      <button class="btn-green" onclick="scrollToBook()">Book This Plan</button>
+    </div>
+    <div class="price-card reveal reveal-delay-2">
+      <div class="price-name">Commercial Plan</div>
+      <div class="price-amount">₱2,999<span> / month</span></div>
+      <div class="price-desc">Regular contracted cleaning for offices, clinics, restaurants, and more.</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span>4x monthly visits</li>
+        <li><span class="check">✓</span>Dedicated crew</li>
+        <li><span class="check">✓</span>After-hours cleaning</li>
+        <li><span class="check">✓</span>Supplies included</li>
+        <li><span class="check">✓</span>Account manager</li>
+        <li><span class="check">✓</span>Custom schedule</li>
+      </ul>
+      <button class="btn-green-outline" onclick="scrollToBook()">Contact Us</button>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--text-muted);font-size:.88rem;margin-top:1.5rem;">Junk removal priced by load size. Post-construction & move-in/out quoted on-site. <a href="#book" style="color:var(--green);">Get a free quote →</a></p>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-bg" id="book">
+  <div class="booking-wrap">
+    <div class="booking-info reveal">
+      <div class="section-label">Book a Service</div>
+      <h2 class="section-title">Ready for a Cleaner Space?</h2>
+      <p class="section-sub">Fill out the form and we'll confirm your booking within 30 minutes.</p>
+      <ul class="booking-points">
+        <li><span class="bicon">⚡</span> Same-day and next-day slots available</li>
+        <li><span class="bicon">💬</span> Confirmation via SMS & email</li>
+        <li><span class="bicon">🔒</span> Secure, encrypted payment</li>
+        <li><span class="bicon">📞</span> Call us: <strong>0917-CLEANUP</strong></li>
+        <li><span class="bicon">📧</span> Email: hello@cleanupcrew.ph</li>
+      </ul>
+    </div>
+    <div class="booking-form reveal reveal-delay-2">
+      <h3>📅 Book Your Cleanup</h3>
+      <div id="bookForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="fname" placeholder="Juan" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="lname" placeholder="Dela Cruz" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="phone" placeholder="0917 XXX XXXX" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Service Type *</label>
+            <select id="service">
+              <option value="">Select service...</option>
+              <option>Residential Cleaning</option>
+              <option>Office / Commercial</option>
+              <option>Post-Construction</option>
+              <option>Junk Removal</option>
+              <option>Move-In / Move-Out</option>
+              <option>Eco Deep Clean</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Date *</label>
+            <input type="date" id="date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Address / Location *</label>
+          <input type="text" id="address" placeholder="Unit/House No., Street, City">
+        </div>
+        <div class="form-group">
+          <label>Special Instructions (optional)</label>
+          <textarea id="notes" placeholder="e.g. has pets, specific areas to focus on, access instructions..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitBooking()">🚀 Confirm My Booking</button>
+      </div>
+      <div class="success-msg" id="successMsg">
+        <div class="big-check">✅</div>
+        <h4>Booking Received!</h4>
+        <p>We'll confirm your appointment within 30 minutes via SMS and email. Thank you for choosing The Cleanup Crew!</p>
+        <button onclick="resetForm()" style="margin-top:1rem;background:var(--green);color:#fff;border:none;padding:10px 24px;border-radius:50px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;">Book Another</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-bg" id="faq">
+  <div class="section-header center reveal">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Got Questions?</h2>
+    <p class="section-sub">Everything you need to know before booking.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal" onclick="toggleFAQ(this)">
+      <div class="faq-q">Do I need to be home during the cleaning? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Not necessarily! Many of our clients provide a key or access code. Our team is fully vetted and insured, so you can trust us with your home even when you're not there.</div>
+    </div>
+    <div class="faq-item reveal reveal-delay-1" onclick="toggleFAQ(this)">
+      <div class="faq-q">What cleaning products do you use? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">We use professional-grade, eco-conscious products by default. For our Eco Deep Clean, all products are 100% plant-based, biodegradable, and non-toxic — safe for kids and pets.</div>
+    </div>
+    <div class="faq-item reveal reveal-delay-2" onclick="toggleFAQ(this)">
+      <div class="faq-q">Can I reschedule or cancel my booking? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Yes! You can reschedule or cancel for free up to 24 hours before your scheduled service. Late cancellations (under 12 hours) may incur a small fee. Just contact us via SMS or the app.</div>
+    </div>
+    <div class="faq-item reveal reveal-delay-3" onclick="toggleFAQ(this)">
+      <div class="faq-q">How long does a typical cleaning take? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">A basic clean for a 2-bedroom unit takes about 2–3 hours. A full deep clean of a 4-bedroom home typically takes 4–6 hours. We'll give you a more accurate estimate when you book.</div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFAQ(this)">
+      <div class="faq-q">Is junk removal included in cleaning packages? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Junk removal is a separate service priced by load size. However, small trash disposal is always included in all our cleaning packages. If you have larger items, add Junk Removal when booking.</div>
+    </div>
+    <div class="faq-item reveal reveal-delay-1" onclick="toggleFAQ(this)">
+      <div class="faq-q">Do you serve areas outside Metro Manila? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Currently we cover all of Metro Manila and select parts of Cavite, Laguna, and Rizal. We're expanding fast! Check availability during booking or contact us to check your area.</div>
+    </div>
+    <div class="faq-item reveal reveal-delay-2" onclick="toggleFAQ(this)">
+      <div class="faq-q">What payment methods do you accept? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">We accept GCash, Maya, credit/debit cards (Visa/Mastercard), and bank transfers. Cash on service completion is also accepted. Online payments get an instant confirmation receipt.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT BAR -->
+<div class="contact-bar">
+  <div class="contact-items">
+    <div class="contact-item">📞 <a href="tel:09170000000">0917-CLEANUP</a></div>
+    <div class="contact-item">📧 <a href="mailto:hello@cleanupcrew.ph">hello@cleanupcrew.ph</a></div>
+    <div class="contact-item">📍 Metro Manila & Nearby Areas</div>
+    <div class="contact-item">🕐 Mon–Sun, 7AM–8PM</div>
+  </div>
+  <a href="#book" class="nav-cta">Book Now →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="color:#fff;">
+        <div class="logo-icon">🧹</div>
+        The Cleanup Crew
+      </a>
+      <p>We handle the mess so you don't have to. Trusted cleaning and junk removal across Metro Manila. Book online in minutes — we'll take care of the rest.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">🐦</a>
+        <a href="#" class="social-btn">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Residential Cleaning</a></li>
+        <li><a href="#services">Office Cleaning</a></li>
+        <li><a href="#services">Post-Construction</a></li>
+        <li><a href="#services">Junk Removal</a></li>
+        <li><a href="#services">Move-In / Move-Out</a></li>
+        <li><a href="#services">Eco Deep Clean</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#book">Book a Service</a></li>
+        <li><a href="#">Track Your Booking</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 The Cleanup Crew. All rights reserved. Made with 🧹 and ❤️ in the Philippines.</p>
+    <p>Insured · Bonded · Background-Checked · Eco-Friendly</p>
+  </div>
+</footer>
+
 
 
