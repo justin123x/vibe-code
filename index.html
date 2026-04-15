@@ -621,3 +621,256 @@
   .ba-content { text-align: center; padding: 2rem; }
   .ba-content .emoji { font-size: 4rem; display: block; margin-bottom: 1rem; }
   .ba-content h4 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; }
+
+
+  /* ===== COUNTER ===== */
+  .counter-section { background: var(--green); padding: 60px 5vw; }
+  .counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 2rem; text-align: center; }
+  .counter-item .num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.8rem; color: #fff; }
+  .counter-item .lbl { color: rgba(255,255,255,.75); font-size: .9rem; margin-top: 4px; }
+  .counter-item .suffix { font-size: 1.8rem; }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width: 1024px) {
+    .hero-visual { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .booking-wrap { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item.tall { grid-row: span 1; min-height: 220px; }
+    .gallery-item.wide { grid-column: span 2; }
+  }
+  @media(max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 60px 5vw; }
+    .form-row { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item.wide { grid-column: span 1; }
+    .gallery-item.tall { min-height: 200px; }
+    .price-card.popular { transform: none; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-btns { flex-direction: column; align-items: flex-start; }
+    .hero-stats { gap: 1.5rem; }
+    .contact-items { flex-direction: column; gap: .75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🧹</div>
+    The Cleanup Crew
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#book" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#how" onclick="closeMobile()">How It Works</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#pricing" onclick="closeMobile()">Pricing</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#book" onclick="closeMobile()" style="color:var(--green);font-weight:700;">📅 Book Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span>Available 7 Days a Week</div>
+    <h1>We Handle<br>The <span>Mess</span> — You<br>Relax.</h1>
+    <p>Fast, reliable cleaning and junk removal for homes, offices, and worksites. Book in minutes, done the same day. Professionally, safely, every time.</p>
+    <div class="hero-btns">
+      <a href="#book" class="btn-primary">📅 Book a Service</a>
+      <a href="#services" class="btn-outline">See Our Services →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" data-count="1200">0</div><div class="lbl">Jobs Completed</div></div>
+      <div class="hero-stat"><div class="num" data-count="98">0</div><div class="lbl">% Satisfaction</div></div>
+      <div class="hero-stat"><div class="num" data-count="7">0</div><div class="lbl">Days Available</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card tall">
+      <div class="card-icon">🏠</div>
+      <div class="card-title">Home Deep Clean</div>
+      <div class="card-sub">Full top-to-bottom service</div>
+    </div>
+    <div class="hero-card">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">Same-Day</div>
+      <div class="card-sub">Quick dispatch</div>
+    </div>
+    <div class="hero-card">
+      <div class="card-icon">♻️</div>
+      <div class="card-title">Eco-Friendly</div>
+      <div class="card-sub">Green products only</div>
+    </div>
+    <div class="hero-card" style="grid-column:span 2">
+      <div class="card-icon">⭐</div>
+      <div class="card-title">4.9 / 5 Rating · 500+ Reviews</div>
+      <div class="card-sub">Trusted by homeowners across the city</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="icon">🛡️</span> Fully Insured & Bonded</div>
+  <div class="trust-item"><span class="icon">🌿</span> Eco-Friendly Products</div>
+  <div class="trust-item"><span class="icon">⏱️</span> Same-Day Available</div>
+  <div class="trust-item"><span class="icon">💳</span> Easy Online Payment</div>
+  <div class="trust-item"><span class="icon">🔄</span> Satisfaction Guarantee</div>
+  <div class="trust-item"><span class="icon">📱</span> Book via App or Web</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="section-header center reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Every Clean. Every Space.</h2>
+    <p class="section-sub">From a quick tidy-up to a complete post-renovation haul — we've got the team and tools for the job.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <div class="svc-icon">🏠</div>
+      <h3>Residential Cleaning</h3>
+      <p>Regular or one-time deep cleans for bedrooms, bathrooms, kitchens, and living areas. Your home, spotless.</p>
+      <div class="svc-price">From ₱799 / visit</div>
+      <ul class="svc-features">
+        <li>Vacuuming & mopping all floors</li>
+        <li>Kitchen & bathroom sanitization</li>
+        <li>Dusting & surface wipe-down</li>
+        <li>Flexible scheduling</li>
+      </ul>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="svc-icon">🏢</div>
+      <h3>Office & Commercial</h3>
+      <p>Keep your workspace clean, professional, and productive. Daily, weekly, or custom contracts available.</p>
+      <div class="svc-price">From ₱1,499 / session</div>
+      <ul class="svc-features">
+        <li>Desks, chairs & common areas</li>
+        <li>Restroom & pantry cleaning</li>
+        <li>Trash disposal & recycling</li>
+        <li>After-hours availability</li>
+      </ul>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="svc-icon">🧱</div>
+      <h3>Post-Construction Cleanup</h3>
+      <p>Renovation dust, debris, and materials removed quickly. We restore order after the builders leave.</p>
+      <div class="svc-price">From ₱2,499 / project</div>
+      <ul class="svc-features">
+        <li>Debris & rubble hauling</li>
+        <li>Dust & paint residue removal</li>
+        <li>Window & fixture cleaning</li>
+        <li>Same-day dispatch</li>
+      </ul>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="svc-icon">♻️</div>
+      <h3>Junk Removal</h3>
+      <p>Old furniture, appliances, boxes — we haul it all responsibly. Eco-conscious disposal guaranteed.</p>
+      <div class="svc-price">From ₱999 / load</div>
+      <ul class="svc-features">
+        <li>Furniture & appliance pickup</li>
+        <li>Donation drop-off option</li>
+        <li>Proper recycling & disposal</li>
+        <li>Quick, no-mess loading</li>
+      </ul>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="svc-icon">🚗</div>
+      <h3>Move-In / Move-Out</h3>
+      <p>Leaving a rental or moving into a new home? We ensure the space is immaculate before and after.</p>
+      <div class="svc-price">From ₱1,999 / property</div>
+      <ul class="svc-features">
+        <li>Full property deep clean</li>
+        <li>Appliance interior cleaning</li>
+        <li>Cabinet & closet wipe-down</li>
+        <li>Damage-free guarantee</li>
+      </ul>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="svc-icon">🌿</div>
+      <h3>Eco Deep Clean</h3>
+      <p>Our premium green service uses only plant-based, non-toxic products. Safe for kids, pets & the planet.</p>
+      <div class="svc-price">From ₱1,299 / session</div>
+      <ul class="svc-features">
+        <li>100% non-toxic products</li>
+        <li>Allergen & mold treatment</li>
+        <li>Air quality improvement</li>
+        <li>Pet & baby safe</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER -->
+<div class="counter-section">
+  <div class="counters">
+    <div class="counter-item reveal"><div class="num counter" data-target="1200">0</div><div class="lbl">Jobs Completed</div></div>
+    <div class="counter-item reveal reveal-delay-1"><div class="num counter" data-target="98">0</div><div class="lbl">% Customer Satisfaction</div></div>
+    <div class="counter-item reveal reveal-delay-2"><div class="num counter" data-target="350">0</div><div class="lbl">Loyal Clients</div></div>
+    <div class="counter-item reveal reveal-delay-3"><div class="num counter" data-target="5">0</div><div class="lbl">Years of Service</div></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-bg" id="how">
+  <div class="section-header center reveal">
+    <div class="section-label" style="background:rgba(255,255,255,.12);color:#a8f0c8;">How It Works</div>
+    <h2 class="section-title" style="color:#fff;">Booking Is Effortless</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.65);margin:0 auto;">We've made it as simple as possible. You choose, we clean.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-icon">📱</div>
+      <div class="step-num">1</div>
+      <h4>Choose Your Service</h4>
+      <p>Pick from our range of cleaning and junk removal options online or via our app — in under 2 minutes.</p>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-icon">🗓️</div>
+      <div class="step-num">2</div>
+      <h4>Pick a Date & Time</h4>
+      <p>Select a slot that fits your schedule. Same-day and next-day options available, 7 days a week.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-icon">✅</div>
+      <div class="step-num">3</div>
+      <h4>Confirm & Pay</h4>
+      <p>Secure checkout. Pay online, via GCash, Maya, or card. Instant confirmation sent to your phone.</p>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-icon">🧹</div>
+      <div class="step-num">4</div>
+      <h4>We Show Up & Clean</h4>
+      <p>Our vetted, uniformed crew arrives on time with all equipment. You don't lift a finger.</p>
+    </div>
+    <div class="step reveal reveal-delay-4">
+      <div class="step-icon">⭐</div>
+      <div class="step-num">5</div>
+      <h4>Rate & Relax</h4>
+      <p>We follow up to ensure you're 100% satisfied. Leave a review and enjoy your fresh, clean space.</p>
+    </div>
+  </div>
+</section>
+
+
+
