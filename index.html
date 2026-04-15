@@ -427,3 +427,89 @@
   .testi-name { font-weight: 700; font-size: .9rem; color: var(--dark); }
   .testi-role { font-size: .8rem; color: var(--text-muted); }
 
+/* ===== BOOKING FORM ===== */
+  .booking-bg {
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+  }
+  .booking-wrap {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+  .booking-info .section-title { color: #fff; }
+  .booking-info .section-sub { color: rgba(255,255,255,.7); }
+  .booking-info .section-label { background: rgba(255,255,255,.12); color: #a8f0c8; }
+  .booking-points { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: .9rem; }
+  .booking-points li { color: rgba(255,255,255,.8); display: flex; align-items: center; gap: 10px; font-size: .95rem; }
+  .booking-points li .bicon { font-size: 1.1rem; }
+  .booking-form {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .booking-form h3 { font-size: 1.4rem; color: var(--dark); margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group label { display: block; font-size: .85rem; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: .95rem;
+    color: var(--text);
+    transition: border-color .2s;
+    background: var(--bg);
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--green-light); background: #fff; }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .submit-btn {
+    width: 100%; background: var(--green);
+    color: #fff; border: none; border-radius: 50px;
+    padding: 14px; font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    cursor: pointer; transition: all .2s;
+    margin-top: .5rem;
+  }
+  .submit-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .success-msg {
+    display: none;
+    text-align: center; padding: 2rem;
+    background: var(--green-pale);
+    border-radius: var(--radius); margin-top: 1rem;
+  }
+  .success-msg .big-check { font-size: 3rem; }
+  .success-msg h4 { color: var(--green); margin: .5rem 0 .25rem; }
+  .success-msg p { color: var(--text-muted); font-size: .9rem; }
+
+  /* ===== FAQ ===== */
+  .faq-bg { background: var(--white); }
+  .faq-list { max-width: 720px; margin: 0 auto; }
+  .faq-item {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .faq-item.open { border-color: var(--green-light); }
+  .faq-q {
+    padding: 1.1rem 1.25rem;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-weight: 600; font-size: .98rem; color: var(--dark);
+    user-select: none;
+  }
+  .faq-q:hover { background: var(--green-pale); }
+  .faq-arrow { font-size: .9rem; color: var(--green); transition: transform .3s; }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    font-size: .92rem; color: var(--text-muted); line-height: 1.7;
+    transition: max-height .35s ease, padding .35s ease;
+    padding: 0 1.25rem;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 1.25rem 1.1rem; }
