@@ -1296,4 +1296,98 @@
 </footer>
 
 
+<!-- FLOATING CTA -->
+<a href="#book" class="float-cta">
+  📅 Book Now
+</a>
 
+<script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Counter animation
+  function animateCounter(el) {
+    const target = +el.dataset.target;
+    const duration = 1800;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+      current += step;
+      if(current >= target) { el.textContent = target + (target===98?'%':'+'); clearInterval(timer); }
+      else el.textContent = Math.floor(current) + (target===98?'%':'+');
+    }, 16);
+  }
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { animateCounter(e.target); counterObs.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(c => counterObs.observe(c));
+
+  // FAQ toggle
+  function toggleFAQ(el) {
+    el.classList.toggle('open');
+  }
+
+  // Before/After slider
+  const slider = document.getElementById('baSlider');
+  const before = document.getElementById('baBefore');
+  const handle = document.getElementById('baHandle');
+  let dragging = false;
+  function updateSlider(x) {
+    const rect = slider.getBoundingClientRect();
+    let pct = Math.max(5, Math.min(95, ((x - rect.left) / rect.width) * 100));
+    before.style.clipPath = `inset(0 ${100-pct}% 0 0)`;
+    handle.style.left = pct + '%';
+  }
+  handle.addEventListener('mousedown', () => dragging = true);
+  handle.addEventListener('touchstart', () => dragging = true, {passive:true});
+  window.addEventListener('mouseup', () => dragging = false);
+  window.addEventListener('touchend', () => dragging = false);
+  window.addEventListener('mousemove', e => { if(dragging) updateSlider(e.clientX); });
+  window.addEventListener('touchmove', e => { if(dragging) updateSlider(e.touches[0].clientX); }, {passive:true});
+
+  // Booking form
+  function scrollToBook() {
+    document.getElementById('book').scrollIntoView({behavior:'smooth'});
+  }
+  function submitBooking() {
+    const req = ['fname','lname','email','phone','service','date','address'];
+    for(let id of req) {
+      if(!document.getElementById(id).value.trim()) {
+        document.getElementById(id).focus();
+        document.getElementById(id).style.borderColor = '#e24b4a';
+        setTimeout(() => document.getElementById(id).style.borderColor = '', 2000);
+        return;
+      }
+    }
+    document.getElementById('bookForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+  function resetForm() {
+    document.getElementById('bookForm').style.display = 'block';
+    document.getElementById('successMsg').style.display = 'none';
+    ['fname','lname','email','phone','address','notes'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('service').value = '';
+    document.getElementById('date').value = '';
+  }
+
+  // Set min date to today
+  const d = new Date(); const pad = n => String(n).padStart(2,'0');
+  document.getElementById('date').min = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+</script>
+</body>
+</html>
